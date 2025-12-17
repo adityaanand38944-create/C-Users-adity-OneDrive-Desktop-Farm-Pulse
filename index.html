@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Pulse: Your Farm's Heartbeat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="css/style.css"> 
+
+    <script type="module" src="js/firebase.js"></script> 
+</head>
+<body class="min-h-screen">
+
+    <header class="fixed-header bg-white w-full z-10 top-0">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-4 sm:px-8 py-3">
+            <button class="flex items-center space-x-2 text-xl font-bold text-green-700" onclick="showPage('home')">
+                <span class="text-3xl">🌾</span> Farm Pulse
+            </button>
+
+            <div class="flex space-x-6 text-gray-700 font-medium">
+                <button class="page-button py-1 hover:text-green-600 transition duration-150 page-active" data-target="home">Home</button>
+                <button class="page-button py-1 hover:text-green-600 transition duration-150" data-target="data-explorer">Data Explorer</button>
+                <button class="page-button py-1 hover:text-green-600 transition duration-150" data-target="help-desk">Help Desk</button>
+                <button class="page-button py-1 hover:text-green-600 transition duration-150" data-target="feedback">Feedback</button>
+                <button class="page-button py-1 hover:text-green-600 transition duration-150" data-target="contact">Contact Us</button>
+                <button class="page-button py-1 hover:text-green-600 transition duration-150" data-target="privacy">Privacy</button>
+            </div>
+
+            <div class="text-sm font-semibold text-gray-500 hidden sm:block">
+                +91 6377283934
+            </div>
+        </div>
+    </header>
+
+    <div class="pt-[65px] min-h-screen">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- HOME PAGE (Updated with Logo and Green Info Cards) -->
+           <div id="home" class="page-section hero-background flex flex-col items-center justify-center min-h-[calc(100vh-65px)] text-white text-center p-8">
+    
+    <div class="p-4 max-w-2xl mx-auto"> 
+        <svg class="w-28 h-28 mx-auto mb-6 drop-shadow-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            </svg>
+
+        <h1 class="hero-title text-white font-bold drop-shadow-xl">
+            Farm Pulse
+        </h1>
+        
+        <p class="text-2xl mt-4 font-semibold tracking-wide text-white drop-shadow-md">
+            Your Farm's Heartbeat.
+        </p>
+
+        <button class="mt-10 px-8 py-3 bg-white text-green-700 font-bold text-lg rounded-full shadow-2xl hover:bg-green-50 transition duration-300 transform hover:scale-105" onclick="showPage('data-explorer')">
+            Explore Data Now →
+        </button>
+    </div>
+    
+    <div class="mt-12 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6 text-left mx-auto">
+        
+        <div class="p-6 bg-green-50 rounded-xl shadow-2xl border-t-4 border-emerald-500 text-gray-800">
+            <h3 class="text-2xl font-bold mb-3 flex items-center space-x-2 text-emerald-700">
+                <span>About Farm Pulse</span>
+            </h3>
+            <p class="text-sm leading-relaxed mb-4">
+                We work to support every Indian farmer by delivering accurate information, simplified schemes, and helpful updates straight to their fingertips.
+            </p>
+            <p class="text-sm font-medium text-gray-600">
+                Navigate the **Data Explorer** to find state-specific news, simplified scheme details, and key financial benefits.
+            </p>
+        </div>
+
+        <div class="p-6 bg-green-50 rounded-xl shadow-2xl border-t-4 border-yellow-500 text-gray-800 relative">
+            <div class="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-red-600 text-white text-xs font-bold uppercase rounded-full shadow-lg transform rotate-6">
+                Coming Soon
+            </div>
+            
+            <h3 class="text-2xl font-bold mb-3 flex items-center space-x-2 text-yellow-700">
+                <span>Future: D2C Marketplace</span>
+            </h3>
+            <p class="text-sm leading-relaxed mb-4">
+                Our next big step is launching a **Direct-to-Consumer (D2C) marketplace**. This feature will connect farmers directly with urban consumers and bulk buyers, eliminating middlemen and allowing farmers to earn significantly higher margins on their produce.
+            </p>
+            <ul class="text-sm space-y-2 text-gray-600 list-disc list-inside">
+                <li>Higher profit margins for farmers.</li>
+                <li>Fresh, traceable produce for consumers.</li>
+                <li>Simple logistics and transaction tools.</li>
+            </ul>
+        </div>
+    </div>
+    </div>
+                <!-- END: NEW GREEN BACKGROUND CONTAINER -->
+            </div>
+
+            <!-- DATA EXPLORER (As Is - Complete) -->
+            <div id="data-explorer" class="page-section p-4 sm:p-8 bg-white min-h-[calc(100vh-65px)]" style="display: none;"> <div class="max-w-5xl mx-auto">
+                    <h2 class="text-3xl font-extrabold text-green-700 mb-6 border-b pb-2">🌍 State Data Explorer</h2>
+                    
+                    <div class="flex items-center justify-center space-x-2 mb-6 info-card bg-gray-50 p-4 rounded-xl">
+                        <label for="state-selector" class="font-bold text-lg text-gray-700">Select State:</label>
+                        <select id="state-selector" class="py-2 px-4 border border-gray-300 rounded-lg shadow-sm focus:ring-emerald-500 focus:border-emerald-500 transition duration-150" onchange="updateUI()">
+                            <option value="Rajasthan" selected>Rajasthan</option>
+                            <option value="Maharashtra">Maharashtra (Coming Soon)</option>
+                            <option value="Gujarat">Gujarat (Coming Soon)</option>
+                            <option value="Haryana">Haryana (Coming Soon)</option>
+                        </select>
+                    </div>
+
+                    <div id="coming-soon" class="min-h-[50vh] flex flex-col items-center justify-center info-card bg-white p-10 rounded-xl hidden text-center">
+                        <svg class="w-16 h-16 text-yellow-500 mb-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Expansion in Progress!</h2>
+                        <p id="coming-soon-message" class="text-xl text-gray-600 mb-4">
+                            We are currently gathering state-specific data for a new state. Please check back soon!
+                        </p>
+                        <p class="text-sm text-gray-500">For now, enjoy the detailed information available for Rajasthan.</p>
+                    </div>
+
+
+                    <div id="state-data" style="display: block;"> <div class="flex justify-around bg-white rounded-xl info-card p-2 mb-6 shadow-inner">
+                            <button class="sub-tab-button flex-1 py-3 text-gray-600 hover:bg-gray-50 transition duration-150 rounded-lg sub-tab-active" data-target="news">
+                                📰 Latest News
+                            </button>
+                            <button class="sub-tab-button flex-1 py-3 text-gray-600 hover:bg-gray-50 transition duration-150 rounded-lg" data-target="schemes">
+                                💰 Govt. Schemes
+                            </button>
+                            <button class="sub-tab-button flex-1 py-3 text-gray-600 hover:bg-gray-50 transition duration-150 rounded-lg" data-target="benefits">
+                                ✅ Key Benefits
+                            </button>
+                        </div>
+
+                        <div id="news" class="sub-content-section info-card bg-white p-6 rounded-xl" style="display: block;">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2 text-emerald-600">Latest Announcements for Rajasthan</h2>
+                            <div class="space-y-6 content-scroll">
+                                <div class="border-l-4 border-emerald-500 pl-4 py-2 bg-green-50 rounded-r-md">
+                                    <p class="text-sm font-semibold text-gray-600">Nov 2025</p>
+                                    <p class="text-lg font-medium text-gray-800">₹1,700 Crore Crop Loss Compensation Distributed</p>
+                                    <p class="text-gray-500 text-sm mt-1">Rajasthan government announced the distribution of ₹1,700 crore as compensation to farmers for crop losses this year, including those without insured crops, based on drone surveys.</p>
+                                </div>
+                                
+                                <div class="border-l-4 border-emerald-500 pl-4 py-2 bg-green-50 rounded-r-md">
+                                    <p class="text-sm font-semibold text-gray-600">Nov 2025</p>
+                                    <p class="text-lg font-medium text-gray-800">Water Tank ('Pani Tanki') Construction Allowed Under MGNREGS</p>
+                                    <p class="text-gray-500 text-sm mt-1">The Union Ministry accepted the CM's request, allowing construction of individual water storage tanks on farm land under the MGNREGS scheme, a critical relief for desert districts.</p>
+                                </div>
+                                <div class="border-l-4 border-emerald-500 pl-4 py-2 bg-green-50 rounded-r-md">
+                                    <p class="text-sm font-semibold text-gray-600">Oct 2025</p>
+                                    <p class="text-lg font-medium text-gray-800">New Mandi Tax Structure Implemented</p>
+                                    <p class="text-gray-500 text-sm mt-1">Changes in Agricultural Produce Market Committee (APMC) tax structure rolled out, intended to benefit small and marginal farmers.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="schemes" class="sub-content-section info-card bg-white p-6 rounded-xl" style="display: none;">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2 text-emerald-600">Top Government and Bank Schemes</h2>
+                            <div class="space-y-6 content-scroll">
+                                
+                                <div class="p-4 border border-blue-200 rounded-lg bg-blue-50">
+                                    <h3 class="text-xl font-semibold text-blue-700 flex items-center mb-2">
+                                        PM-KUSUM Scheme (Solar Energy)
+                                    </h3>
+                                    <p id="scheme-kusum-desc" class="text-gray-600 mt-2 text-sm">
+                                        The Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM) aims to provide financial and water security to farmers by encouraging the use of solar energy. It supports the installation of off-grid solar pumps in capacity up to 7.5 HP, grid-connected solar power plants up to 2 MW, and solarisation of existing grid-connected agriculture pumps. The key goal is to reduce dependency on diesel and grid electricity, save irrigation costs, and enable farmers to sell surplus power to the grid.
+                                    </p>
+                                    <div class="mt-3">
+                                        <button onclick="simplifyScheme('scheme-kusum-desc', 'scheme-kusum-output', this)" class="gemini-btn py-2 px-4 rounded-full text-sm font-semibold text-white bg-green-600 hover:bg-green-700 transition duration-150">
+                                            ✨ Simplify for Me
+                                        </button>
+                                    </div>
+                                    <div id="scheme-kusum-output" class="mt-4 p-3 bg-white border border-green-300 rounded-lg text-gray-700 text-sm" style="display: none;">
+                                        <div class="flex items-center space-x-2 text-green-700">
+                                            <svg class="animate-spin h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                            <p>Simplifying content...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 border border-yellow-200 rounded-lg bg-yellow-50">
+                                    <h3 class="text-xl font-semibold text-yellow-700 flex items-center mb-2">
+                                        Krishi Yantra Yojana (Farm Equipment Subsidy)
+                                    </h3>
+                                    <p id="scheme-yantra-desc" class="text-gray-600 mt-2 text-sm">
+                                        The Krishi Yantra Yojana provides substantial subsidies for the purchase of modern farm machinery, including tractors, rotavators, seed drills, and combine harvesters. The subsidy percentage varies based on the farmer's social category (SC/ST/General) and landholding size (small/marginal/large). The objective is to promote mechanization, reduce labor costs, increase operational efficiency, and improve timely completion of farming operations, leading to higher yields. The scheme requires farmers to register on the state portal and provides assistance only for pre-approved equipment models.
+                                    </p>
+                                    <div class="mt-3">
+                                        <button onclick="simplifyScheme('scheme-yantra-desc', 'scheme-yantra-output', this)" class="gemini-btn py-2 px-4 rounded-full text-sm font-semibold text-white bg-green-600 hover:bg-green-700 transition duration-150">
+                                            ✨ Simplify for Me
+                                        </button>
+                                    </div>
+                                    <div id="scheme-yantra-output" class="mt-4 p-3 bg-white border border-green-300 rounded-lg text-gray-700 text-sm" style="display: none;">
+                                        <div class="flex items-center space-x-2 text-green-700">
+                                            <svg class="animate-spin h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                            <p>Simplifying content...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 border border-red-200 rounded-lg bg-red-50">
+                                    <h3 class="text-xl font-semibold text-red-700 flex items-center mb-2">
+                                        Kisan Credit Card (KCC) Scheme (Bank Credit)
+                                    </h3>
+                                    <p id="scheme-kcc-desc" class="text-gray-600 mt-2 text-sm">
+                                        The Kisan Credit Card (KCC) scheme is a special financial product offered by commercial banks, regional rural banks (RRBs), and cooperatives. It provides farmers with short-term credit for crop cultivation and post-harvest expenses, allowing them to draw cash for working capital needs. The KCC offers a revolving credit facility with low interest rates, often subsidized by the government (currently around 4% interest rate for prompt repayment). The card has a validity of 5 years, with an annual review. It also covers consumption needs and investment credit for allied activities like dairy and fishery.
+                                    </p>
+                                    <div class="mt-3">
+                                        <button onclick="simplifyScheme('scheme-kcc-desc', 'scheme-kcc-output', this)" class="gemini-btn py-2 px-4 rounded-full text-sm font-semibold text-white bg-green-600 hover:bg-green-700 transition duration-150">
+                                            ✨ Simplify for Me
+                                        </button>
+                                    </div>
+                                    <div id="scheme-kcc-output" class="mt-4 p-3 bg-white border border-green-300 rounded-lg text-gray-700 text-sm" style="display: none;">
+                                        <div class="flex items-center space-x-2 text-green-700">
+                                            <svg class="animate-spin h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                            <p>Simplifying content...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div id="benefits" class="sub-content-section info-card bg-white p-6 rounded-xl" style="display: none;">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2 text-emerald-600">Incentives & Benefits for Agri-Business in Rajasthan</h2>
+                            
+                            <!-- Gemini TTS Feature Header -->
+                            <div class="mb-6 p-4 bg-purple-50 rounded-lg flex justify-between items-center border border-purple-200">
+                                <p class="text-lg font-semibold text-purple-700">
+                                    ✨ Listen to the Benefits:
+                                </p>
+                                <button id="tts-button" onclick="generateAndPlayTTS()" class="py-2 px-4 rounded-full text-sm font-semibold text-white bg-purple-600 hover:bg-purple-700 transition duration-150 flex items-center space-x-2">
+                                    <svg id="tts-icon-play" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                                    <svg id="tts-icon-loading" class="w-5 h-5 animate-spin hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                    <span id="tts-button-text">Generate Audio Summary</span>
+                                </button>
+                                <audio id="benefit-audio-player" class="hidden"></audio>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 content-scroll">
+                                <!-- Benefit 1 (ID added for TTS function) -->
+                                <div id="benefit-stamp-duty" class="p-4 bg-lime-100 rounded-lg flex items-start space-x-3">
+                                    <span class="text-lime-600 text-2xl font-bold">100%</span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-800">Stamp Duty Exemption</h3>
+                                        <p class="text-gray-600 text-sm">Full exemption on Stamp Duty for establishing agro-processing and agri-business units across the state.</p>
+                                    </div>
+                                </div>
+                                <!-- Benefit 2 (ID added for TTS function) -->
+                                <div id="benefit-electricity" class="p-4 bg-lime-100 rounded-lg flex items-start space-x-3">
+                                    <span class="text-lime-600 text-2xl font-bold">7 Yrs</span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-800">Electricity Duty Exemption</h3>
+                                        <p class="text-gray-600 text-sm">100% exemption from Electricity duty for a period of 7 years for eligible agri-processing units upon commencing commercial production.</p>
+                                    </div>
+                                </div>
+                                <!-- Benefit 3 (New, for more TTS content) -->
+                                <div id="benefit-market-fee" class="p-4 bg-lime-100 rounded-lg flex items-start space-x-3">
+                                    <span class="text-lime-600 text-2xl font-bold">50%</span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-800">Market Fee Waiver</h3>
+                                        <p class="text-gray-600 text-sm">Waiver of 50% on Market Fee (Mandi Tax) for all agricultural products processed within the state, encouraging local value addition.</p>
+                                    </div>
+                                </div>
+                                <!-- Benefit 4 (New, for more TTS content) -->
+                                <div id="benefit-interest-subsidy" class="p-4 bg-lime-100 rounded-lg flex items-start space-x-3">
+                                    <span class="text-lime-600 text-2xl font-bold">5%</span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-800">Interest Subsidy</h3>
+                                        <p class="text-gray-600 text-sm">An interest subsidy of 5% on loans up to ₹50 lakhs for eligible micro, small, and medium agri-enterprises for 5 years.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- HELP DESK (Completed) -->
+            <div id="help-desk" class="page-section p-4 sm:p-8 bg-gray-50 min-h-[calc(100vh-65px)]" style="display: none;">
+    
+    <div class="max-w-5xl mx-auto">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-extrabold text-gray-800 mb-2 flex items-center justify-center space-x-3">
+                <span class="text-5xl text-red-600">🚨</span>
+                <span>Farmer Support & Compensation Desk</span>
+            </h2>
+            <p class="text-xl text-gray-600 font-medium mt-2">
+                Emergency financial assistance and compensation details for farming families in times of crisis.
+            </p>
+        </div>
+
+        <div class="mb-10 p-4 bg-red-100 border-l-4 border-red-500 rounded-lg text-base text-red-800 font-semibold">
+            <p class="text-center">
+                **CRITICAL NOTE:** Compensation details are simulated based on common state policies (Rajasthan Example). **The family must immediately contact the local Tehsildar (राजस्व अधिकारी) or District Collector's office** for the official application, current scheme eligibility, and accurate figures.
+            </p>
+        </div>
+
+        <h3 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2 text-red-600">
+            Compensation Overview
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            
+            <div class="p-6 bg-white border-t-8 border-red-600 rounded-xl shadow-2xl">
+                <h4 class="text-2xl font-bold text-red-700 mb-4">Accidental Death</h4>
+                <p class="text-gray-600 mb-2">Under the **Rajasthan Krishak Saathi Yojana** (Simulated):</p>
+                
+                <p class="text-5xl font-extrabold text-red-600 mb-4">
+                    ₹2,00,000
+                </p>
+                
+                <p class="text-sm text-gray-700">
+                    **Applicable For:** Deaths occurring due to farm-related accidents (e.g., electrocution, machine malfunction, drowning while irrigating).
+                </p>
+            </div>
+            
+            <div class="p-6 bg-white border-t-8 border-red-600 rounded-xl shadow-2xl">
+                <h4 class="text-2xl font-bold text-red-700 mb-4">Verified Farmer Suicide</h4>
+                <p class="text-gray-600 mb-2">Under the **State Financial Aid for Farmers** (Simulated):</p>
+                
+                <p class="text-5xl font-extrabold text-red-600 mb-4">
+                    ₹5,00,000
+                </p>
+                
+                <p class="text-sm text-gray-700">
+                    **Applicable For:** Cases where suicide is officially verified by a District-level committee, often confirming distress due to crop failure or debt.
+                </p>
+            </div>
+        </div>
+
+        <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-blue-600">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2 text-blue-700">
+                Steps to Claim Financial Assistance
+            </h3>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                    <p class="text-lg font-bold text-blue-800 mb-2">Step 1: Immediate Reporting</p>
+                    <p class="text-sm text-gray-700">
+                        File a **First Information Report (FIR)** at the local police station immediately. Obtain the Post-mortem (PMR) report from the hospital/authorities.
+                    </p>
+                </div>
+                
+                <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                    <p class="text-lg font-bold text-blue-800 mb-2">Step 2: Collect Documents</p>
+                    <p class="text-sm text-gray-700">
+                        Gather all required documents (listed below), focusing on proof of farmer status, death verification, and legal heirship.
+                    </p>
+                </div>
+                
+                <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                    <p class="text-lg font-bold text-blue-800 mb-2">Step 3: Submit Application</p>
+                    <p class="text-sm text-gray-700">
+                        Submit the formal application form (provided by the state) along with all documents to the **District Collector's Office** or local **Agriculture Department**.
+                    </p>
+                </div>
+            </div>
+            
+            <h4 class="text-xl font-bold text-gray-800 mt-8 mb-4">
+                Required Documentation Checklist (Common)
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <ul class="list-disc list-inside space-y-2 text-gray-700 p-4 bg-gray-50 rounded-lg">
+                    <li>Certified copy of the FIR (First Information Report)</li>
+                    <li>Post-Mortem Report (PMR)</li>
+                    <li>Death Certificate</li>
+                    <li>Landholding Certificate (Jamabandi/Khatauni) or KCC (Kisan Credit Card)</li>
+                </ul>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 p-4 bg-gray-50 rounded-lg">
+                    <li>Legal Heir Certificate from the Tehsildar</li>
+                    <li>Bank Passbook copy of the claimant (for direct transfer)</li>
+                    <li>Aadhaar Card and Voter ID of the deceased and claimant</li>
+                    <li>**For Suicide:** Official verification report from the District Committee.</li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+</div>
+            
+            <!-- FEEDBACK PAGE (Updated with Text Ratings) -->
+            <div id="feedback" class="page-section p-4 sm:p-8 bg-blue-50 min-h-[calc(100vh-65px)]" style="display: none;">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 border-b pb-3 text-green-700 max-w-5xl mx-auto">
+                    Share Your Experience & Feedback
+                </h2>
+                
+                <div class="max-w-3xl mx-auto">
+                    <div class="p-8 bg-white rounded-2xl shadow-2xl border-t-4 border-green-500">
+                        <p class="text-xl text-gray-700 mb-6 font-semibold text-center">
+                            Your opinion is the seed of our growth. Please rate your experience on the following key aspects.
+                        </p>
+                        
+                        <form class="space-y-8">
+                            
+                            <!-- Rating Grid Section -->
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-gray-800 pb-2">Rate Key Features (Select One Option)</h3>
+                                
+                                <div class="flex flex-col space-y-4">
+
+                                    <!-- Rating 1: Ease of Use -->
+                                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                                        <label class="block text-base font-semibold text-gray-700 mb-3">1. Ease of Navigation & Use</label>
+                                        <div class="grid grid-cols-5 gap-2 text-sm font-medium">
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-red-200 hover:bg-red-100">
+                                                <input type="radio" name="use" value="1" class="hidden" required> <span class="text-red-600">Very Bad</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-orange-200 hover:bg-orange-100">
+                                                <input type="radio" name="use" value="2" class="hidden"> <span class="text-orange-600">Poor</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-blue-200 hover:bg-blue-100">
+                                                <input type="radio" name="use" value="3" class="hidden"> <span class="text-blue-600">Avg</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-lime-200 hover:bg-lime-100">
+                                                <input type="radio" name="use" value="4" class="hidden"> <span class="text-lime-600">Good</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-green-200 hover:bg-green-100">
+                                                <input type="radio" name="use" value="5" class="hidden"> <span class="text-green-600">Excellent</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rating 2: Data Clarity -->
+                                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                                        <label class="block text-base font-semibold text-gray-700 mb-3">2. Clarity and Relevance of Information</label>
+                                        <div class="grid grid-cols-5 gap-2 text-sm font-medium">
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-red-200 hover:bg-red-100">
+                                                <input type="radio" name="data" id="data-1" value="1" class="hidden" required> <span class="text-red-600">Very Bad</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-orange-200 hover:bg-orange-100">
+                                                <input type="radio" name="data" id="data-2" value="2" class="hidden"> <span class="text-orange-600">Poor</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-blue-200 hover:bg-blue-100">
+                                                <input type="radio" name="data" id="data-3" value="3" class="hidden"> <span class="text-blue-600">Avg</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-lime-200 hover:bg-lime-100">
+                                                <input type="radio" name="data" id="data-4" value="4" class="hidden"> <span class="text-lime-600">Good</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-green-200 hover:bg-green-100">
+                                                <input type="radio" name="data" id="data-5" value="5" class="hidden"> <span class="text-green-600">Excellent</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Rating 3: Help Desk Value -->
+                                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                                        <label class="block text-base font-semibold text-gray-700 mb-3">3. Value of the Help Desk & Contact Info</label>
+                                        <div class="grid grid-cols-5 gap-2 text-sm font-medium">
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-red-200 hover:bg-red-100">
+                                                <input type="radio" name="help" id="help-1" value="1" class="hidden" required> <span class="text-red-600">Very Bad</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-orange-200 hover:bg-orange-100">
+                                                <input type="radio" name="help" id="help-2" value="2" class="hidden"> <span class="text-orange-600">Poor</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-blue-200 hover:bg-blue-100">
+                                                <input type="radio" name="help" id="help-3" value="3" class="hidden"> <span class="text-blue-600">Avg</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-lime-200 hover:bg-lime-100">
+                                                <input type="radio" name="help" id="help-4" value="4" class="hidden"> <span class="text-lime-600">Good</span>
+                                            </label>
+                                            <label class="p-2 border rounded-lg text-center cursor-pointer transition duration-150 has-[:checked]:bg-green-200 hover:bg-green-100">
+                                                <input type="radio" name="help" id="help-5" value="5" class="hidden"> <span class="text-green-600">Excellent</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Comment & Suggestion Section -->
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 pb-2 mb-4">Open Suggestions</h3>
+                                <label for="feedback-message" class="block text-base font-medium text-gray-700 mb-1">
+                                    What specific feature should we add or improve?
+                                </label>
+                                <textarea id="feedback-message" rows="5" placeholder="For example: 'I wish the Data Explorer had information on mango crops...'" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-green-500 focus:border-green-500"></textarea>
+                            </div>
+                            
+                            <!-- Contact Info -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="feedback-name" class="block text-sm font-medium text-gray-700">
+                                        Your Name (Optional)
+                                    </label>
+                                    <input type="text" id="feedback-name" placeholder="Kisan Name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-green-500 focus:border-green-500">
+                                </div>
+                                <div>
+                                    <label for="feedback-phone" class="block text-sm font-medium text-gray-700">
+                                        Phone Number (Optional)
+                                    </label>
+                                    <input type="tel" id="feedback-phone" placeholder="91 XXXXX XXXXX" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-green-500 focus:border-green-500">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-4 border border-transparent rounded-full shadow-xl text-lg font-bold text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-green-500 transition duration-300 transform hover:scale-[1.01]">
+                                Submit Feedback & Help Grow Farm Pulse 🌱
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CONTACT US PAGE (Updated with New Query Types) -->
+            <div id="contact" class="page-section p-4 sm:p-8 bg-gray-50 min-h-[calc(100vh-65px)]" style="display: none;">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 border-b pb-3 text-blue-700 max-w-5xl mx-auto">
+                    Get in Touch with Farm Pulse
+                </h2>
+
+                <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Contact Information Column (Left Side) -->
+                    <div class="lg:col-span-1 p-6 bg-green-700 text-white rounded-xl shadow-xl space-y-6">
+                        <p class="text-xl font-semibold mb-4 border-b border-green-500 pb-2">
+                            Our Details
+                        </p>
+                        
+                        <div class="space-y-6">
+                            
+                            <!-- Email -->
+                            <div class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-300 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26c.49.33 1.11.33 1.6 0L21 8M3 5h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                                <div>
+                                    <p class="text-sm font-light">Email Support</p>
+                                    <a href="mailto:support@farmpulse.in" class="text-lg font-bold hover:underline">support@farmpulse.in</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-300 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path></svg>
+                                <div>
+                                    <p class="text-sm font-light">Technical Queries</p>
+                                    <a href="tel:+916377283934" class="text-lg font-bold hover:underline">+91 63772 83934</a>
+                                </div>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-300 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9A1.998 1.998 0 0110.5 20.9L6.257 16.657A8 8 0 1117.657 16.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <div>
+                                    <p class="text-sm font-light">Office Location</p>
+                                    <p class="text-lg font-bold">
+                                        Farm Pulse Technologies,
+                                        Innovation Hub, Jaipur, Rajasthan,
+                                        302001, India
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column (Right Side) -->
+                    <div class="lg:col-span-2 p-8 bg-white rounded-xl shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2 text-blue-600">
+                            Send Us a Message
+                        </h3>
+                        <form class="space-y-5">
+                            
+                            <!-- Name and Email/Phone Row -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-name" class="block text-sm font-medium text-gray-700">Your Full Name</label>
+                                    <input type="text" id="contact-name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="contact-email" class="block text-sm font-medium text-gray-700">Email or Phone Number</label>
+                                    <input type="text" id="contact-email" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+
+                            <!-- Subject/Purpose - UPDATED OPTIONS -->
+                            <div>
+                                <label for="contact-subject" class="block text-sm font-medium text-gray-700">Subject / Query Type</label>
+                                <select id="contact-subject" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500">
+                                    <option>General Inquiry / Other</option>
+                                    <option>Scheme Information Query</option>
+                                    <option>App Technical Issue</option>
+                                    <option>Report Data Error</option>
+                                    <option>Partnership/Business Opportunity</option>
+                                </select>
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label for="contact-message" class="block text-sm font-medium text-gray-700">Your Message</label>
+                                <textarea id="contact-message" rows="5" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-lg shadow-md text-base font-bold text-white bg-blue-600 hover:bg-blue-700 transition duration-150">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW PRIVACY POLICY PAGE -->
+           <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Pulse - Privacy Policy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Optional: Add custom styles here if needed */
+        /* Note: The 'display: none;' is removed from the main div so it shows immediately. */
+        /* If you intended it to be hidden, re-add the style="display: none;" */
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="min-h-screen">
+        <div class="content-area">
+
+            <div id="privacy" class="page-section p-4 sm:p-8 bg-white min-h-[calc(100vh-65px)]">
+                <div class="max-w-5xl mx-auto py-6">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-8 border-b pb-4 text-green-700">
+                        🔒 Farm Pulse Privacy Policy
+                    </h2>
+                    <div id="privacy-content" class="text-gray-700 space-y-6 text-lg leading-relaxed">
+                        <p><strong>Effective Date:</strong> November 17, 2025</p>
+                        
+                        <p>
+                            Welcome to **Farm Pulse**. Your privacy is important to us. This policy explains how we collect, use, and disclose information about you when you use our agricultural data services.
+                        </p>
+                        
+                        <h3>1. Information We Collect</h3>
+                        <p>
+                            We collect information you provide directly to us, such as your name, email address, farm location data, and crop details, when you register for an account or use our services.
+                        </p>
+
+                        <h3>2. How We Use Your Information</h3>
+                        <p>
+                            We use the information we collect to provide, maintain, and improve our services, process transactions, send you technical notices, security alerts, and support and administrative messages.
+                        </p>
+
+                        <h3>3. Data Security</h3>
+                        <p>
+                            We take reasonable measures to help protect information about you from loss, theft, misuse and unauthorized access, disclosure, alteration, and destruction.
+                        </p>
+                        
+                        </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    </body>
+</html>
+    
+    <script src="js/main.js"></script>
+
+</body>
+</html>
